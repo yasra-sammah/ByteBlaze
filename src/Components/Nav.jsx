@@ -1,20 +1,57 @@
+import { useEffect, useState } from "react";
+import { Link, Links, NavLink } from "react-router-dom";
 
 const Nav = () => {
+    const [theme , setTheme] = useState("light")
+    
+    useEffect(()=>{
+        localStorage.setItem("theme" , theme)
+        const localTheme = localStorage.getItem('theme')
+        document.querySelector('html').setAttribute('data-theme' , localTheme)
+    },[theme])
+
+
+
+
+   const handleToggle = e=>{
+    if(e.target.checked){
+        setTheme("synthwave")
+    }else{
+        setTheme("light")
+    }
+   }
+  
     return (
         <div>
-            <div className="navbar bg-base-100 shadow-lg fixed z-10">
+            <div className="navbar bg-base-100 shadow-lg px-10 fixed z-10">
                 <div className="flex-1">
-                    <a className="btn btn-ghost text-xl font-bold normal-case text-secondary gap-0">Byte<span className="text-primary font-bold">Blaze</span></a>
+                    <Link to='/' className="btn btn-ghost text-xl font-bold normal-case text-secondary gap-0">Byte<span className="text-primary font-bold">Blaze</span></Link>
                 </div>
-                <div className="flex ">
-                    <ul className="menu menu-horizontal px-1 ">
-                    <li><a>Home</a></li>
-                    <li><a>Blogs</a></li>
-                    <li><a>Bookmarks</a></li>
+                <div className="flex  ">
+                    <ul className="menu menu-horizontal px-1 gap-4">
+                        {/* Home page */}
+                    <NavLink to='/' 
+                    className={({isActive})=>
+                        isActive? "text-primary font-bold text-xl": "font-bold text-xl"
+                    }>Home</NavLink>
+                        {/* blogs Page */}
+                    <NavLink to='/blogs'
+                     className={({isActive})=>
+                        isActive? "text-primary font-bold text-xl": "font-bold text-xl"
+                    }
+                     >Blogs</NavLink>
+
+                        {/* Bookmarks page */}
+                    <NavLink to='/bookmarks' 
+                     className={({isActive})=>
+                        isActive? "text-primary font-bold text-xl": "font-bold text-xl"
+                    }
+                    >Bookmarks</NavLink>
 
                     <div>
                     <label className="toggle text-base-content mt-1">
-                        <input type="checkbox" value="synthwave" className="theme-controller" />
+                        <input type="checkbox" onChange={handleToggle}
+                         className="theme-controller" />
 
                         <svg aria-label="sun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><g strokeLinejoin="round" strokeLinecap="round" strokeWidth="2" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></g></svg>
 

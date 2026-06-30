@@ -4,6 +4,8 @@ import viteLogo from './assets/vite.svg'
 import heroImg from './assets/hero.png'
 import './App.css'
 import Home from './Pages/Home'
+import Blogs from './Pages/Blogs'
+import Bookmarks from './Pages/Bookmarks'
 
 function App() {
   const [count, setCount] = useState(0)
@@ -11,8 +13,9 @@ function App() {
   return (
     <>
     <Home></Home>
-      <button className='btn'> click</button>
-
+    <Blogs></Blogs>
+    <Bookmarks></Bookmarks>
+      
 
       
     </>
